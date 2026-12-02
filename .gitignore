@@ -1,0 +1,12 @@
+node_modules
+dist
+.wrangler
+.dev.log
+test-results
+playwright-report
+coverage
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.preview.log

@@ -1,0 +1,1 @@
+ALTER TABLE `notes` ADD `icon` text DEFAULT 'none' NOT NULL;

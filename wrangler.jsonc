@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "notso",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sudu-notes",
+      "database_id": "29dc85cf-e424-4acc-be16-bb5d360d7fd0",
+      "migrations_dir": "drizzle/migrations"
+    }
+  ]
+}
