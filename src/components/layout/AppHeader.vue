@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { IconKeyboardFilled, IconSearchFilled, IconXFilled } from '@tabler/icons-vue'
+import { IconBrandGithubFilled, IconKeyboardFilled, IconSearchFilled, IconXFilled } from '@tabler/icons-vue'
+import ActionTooltip from '@/components/ui/ActionTooltip.vue'
+import { Button } from '@/components/ui/button'
 import IconAction from '@/components/ui/IconAction.vue'
 import BrandMark from '@/components/ui/BrandMark.vue'
 import LayoutSwitcher from '@/components/ui/LayoutSwitcher.vue'
@@ -61,6 +63,11 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onSlash))
       <IconAction label="Keyboard shortcuts" hint="?" size="icon" class="hidden shrink-0 sm:inline-flex" @click="$emit('shortcuts')"><IconKeyboardFilled aria-hidden="true" /></IconAction>
       <LayoutSwitcher />
       <ThemeToggle />
+      <ActionTooltip label="View on GitHub" side="bottom">
+        <Button as="a" variant="ghost" size="icon" href="https://github.com/Vais1/notso" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub" class="hidden shrink-0 sm:inline-flex">
+          <IconBrandGithubFilled aria-hidden="true" />
+        </Button>
+      </ActionTooltip>
     </div>
   </header>
 </template>
