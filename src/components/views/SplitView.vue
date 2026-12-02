@@ -145,7 +145,6 @@ function toggleExpand() {
       <div v-else class="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
         <IconNotesFilled class="size-12 text-muted-foreground/50" aria-hidden="true" />
         <h2 class="font-display text-xl font-medium tracking-[-0.02em]">Pick a note, or write a new one</h2>
-        <p class="max-w-xs text-muted-foreground">Your notes open here, so you can read and write side by side.</p>
         <Button @click="newNote"><IconPlus aria-hidden="true" />New note</Button>
       </div>
     </section>

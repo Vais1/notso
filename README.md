@@ -14,9 +14,46 @@ A calm, private notes app. Write in a real rich-text editor, label notes with ic
 - **Icons, colours, pins, sorting, duplicate**, light/dark/system themes, and keyboard shortcuts (`?`).
 - **Reliable saving.** Debounced autosave, retry on failure, and protection against stale writes (see below).
 
-## Stack
+## Tech stack
 
-Vue 3, TypeScript, Vite, Tailwind CSS v4, shadcn-vue (Reka UI), Tabler icons, TipTap v3 · Hono on Cloudflare Workers, Zod, Cloudflare D1, Drizzle ORM · Vitest, Playwright, axe.
+| Layer | Tools |
+| --- | --- |
+| Frontend | Vue 3 (Composition API), TypeScript, Vite, Tailwind CSS v4, shadcn-vue on Reka UI, Tabler icons |
+| Editor | TipTap v3 (JSON documents) |
+| Backend | Hono on Cloudflare Workers, Zod validation |
+| Database | Cloudflare D1 (SQLite), Drizzle ORM and Drizzle Kit migrations |
+| Testing | Vitest (Workers runtime), Playwright, axe-core |
+| Delivery | Wrangler, GitHub Actions |
+
+## Project structure
+
+```
+.
+├── src/                      Vue app
+│   ├── app/                  root component, router
+│   ├── pages/                NotesPage, NotFoundPage
+│   ├── components/
+│   │   ├── editor/           TipTap surface, toolbars, slash menu, save status
+│   │   ├── notes/            composer, cards, rows, sheet, panel, dialogs
+│   │   ├── views/            split, cards, bento, board, table, list
+│   │   ├── layout/           app header
+│   │   └── ui/               shared primitives (shadcn-vue)
+│   ├── composables/          note session, notes list, layout, theme, toasts
+│   ├── lib/                  autosave, API client, editor config, icons
+│   └── styles/               design tokens and global CSS
+├── server/                   Hono API
+│   ├── routes/               HTTP handlers
+│   ├── services/             note queries (the only code that touches D1)
+│   ├── schemas/              Zod request schemas
+│   ├── middleware/           workspace cookie, same-origin check
+│   └── db/                   Drizzle schema
+├── shared/                   types and the document allowlist used by client and server
+├── drizzle/migrations/       SQL migrations
+├── public/                   static assets, security headers
+├── tests/                    api/, unit/, e2e/
+├── .github/workflows/        CI and deploy
+└── wrangler.jsonc            Worker and D1 configuration
+```
 
 ## Run it
 
