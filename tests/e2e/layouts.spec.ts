@@ -86,8 +86,8 @@ test('split view: pick a note, edit it beside the list, slide the list away, go 
   const list = page.locator('aside')
   await page.getByRole('button', { name: 'Hide notes list' }).click()
   await expect(list).toHaveAttribute('aria-hidden', 'true')
-  const slim = await editor.boundingBox()
-  expect(slim!.width).toBeGreaterThan(1200)
+  // the list slides away over half a second, so wait for the editor to finish widening
+  await expect.poll(async () => (await editor.boundingBox())!.width).toBeGreaterThan(1200)
   await page.getByRole('button', { name: 'Show notes list' }).click()
   await expect(list).toHaveAttribute('aria-hidden', 'false')
 
