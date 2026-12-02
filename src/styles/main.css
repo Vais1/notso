@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+/* sileo-vue's package export points at a missing file, so import the stylesheet by path */
+@import '../../node_modules/sileo-vue/dist/sileo-vue.css';
 
 /* Cool-tinted neutrals, one indigo accent, curated pastel note colours.
    Dark mode is data-theme="dark" on <html>, set before first paint by index.html. */
@@ -528,4 +530,17 @@
 .theme-switching *::before,
 .theme-switching *::after {
   transition: none !important;
+}
+
+/* Toasts: a graphite pill with light text in both themes, above dialogs */
+:root {
+  --sileo-fill: oklch(21% 0.03 272);
+  --sileo-text: oklch(97% 0.008 272);
+  --sileo-width: 340px;
+}
+[data-sileo-viewport] {
+  z-index: 100;
+}
+[data-sileo-title] {
+  text-transform: none;
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { IconAlertTriangleFilled, IconBulbFilled, IconRefresh, IconSearchFilled } from '@tabler/icons-vue'
+import { IconAlertTriangleFilled, IconBulbFilled, IconRefresh, IconSearchFilled, IconSparklesFilled } from '@tabler/icons-vue'
 import { NOTE_COLORS, type NoteColor, type NoteSummary } from '@shared/note'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import ConfirmDeleteDialog from '@/components/notes/ConfirmDeleteDialog.vue'
@@ -22,6 +22,7 @@ import { useDebounced } from '@/composables/useDebounced'
 import { useLayout } from '@/composables/useLayout'
 import { useNotesList } from '@/composables/useNotesList'
 import { useToast } from '@/composables/useToast'
+import { SAMPLE_NOTES } from '@/lib/sample-notes'
 import { ApiClientError, notesApi } from '@/lib/api-client'
 import { cn } from '@/lib/utils'
 
@@ -163,9 +164,26 @@ async function duplicate(note: NoteSummary) {
     const full = await notesApi.get(note.id)
     const copy = await notesApi.create({ title: `${full.title || 'Untitled'} (copy)`.slice(0, 120), content: full.content, color: full.color, icon: full.icon })
     list.upsert(copy)
-    toast.info('Note duplicated')
+    toast.success('Note duplicated')
   } catch (error) {
     toast.error(error instanceof ApiClientError ? error.message : 'Could not duplicate the note.')
+  }
+}
+
+const addingSamples = ref(false)
+
+/** Fills an empty workspace with example notes, saved through the same API as any other note. */
+async function addSamples() {
+  addingSamples.value = true
+  try {
+    for (const sample of SAMPLE_NOTES) await notesApi.create(sample)
+    await list.load()
+    toast.success('Sample notes added')
+  } catch (error) {
+    toast.error(error instanceof ApiClientError ? error.message : 'Could not add the sample notes.')
+    await list.load()
+  } finally {
+    addingSamples.value = false
   }
 }
 
@@ -185,7 +203,7 @@ async function confirmDelete() {
   deleting.value = false
   if (removed) {
     toDelete.value = null
-    toast.info('Note deleted')
+    toast.success('Note deleted')
     if (routeId.value === note.id) onSelect(undefined)
   }
 }
@@ -226,6 +244,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
     @removed="list.dropLocal"
     @select="onSelect"
   >
+    <template #empty>
+      <Button v-if="!activeQuery" variant="outline" :disabled="addingSamples" @click="addSamples"><IconSparklesFilled aria-hidden="true" />Add sample notes</Button>
+    </template>
     <template #controls><ListControls v-if="showControls" v-model:filter="colorFilter" v-model:sort="sort" :colors="colorsInUse" :summary="searchSummary" /></template>
   </SplitView>
 
@@ -253,7 +274,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
       <Button variant="outline" @click="query = ''">Clear search</Button>
     </EmptyState>
 
-    <EmptyState v-else-if="list.notes.value.length === 0" :icon="IconBulbFilled" title="Notes you add appear here" description="Press N or tap the bar above. Everything saves as you type and stays private to this browser." />
+    <EmptyState v-else-if="list.notes.value.length === 0" :icon="IconBulbFilled" title="Notes you add appear here" description="Press N or tap the bar above. Everything saves as you type and stays private to this browser.">
+      <Button variant="outline" :disabled="addingSamples" @click="addSamples"><IconSparklesFilled aria-hidden="true" />Add sample notes</Button>
+    </EmptyState>
 
     <div v-else class="transition-opacity duration-300" :class="cn(list.refreshing.value && 'opacity-60')">
       <CardsView v-if="effective === 'cards'" :pinned="pinned" :others="others" v-bind="actions" @open="openNote" />

@@ -4,6 +4,19 @@ A calm, private notes app. Write in a real rich-text editor, label notes with ic
 
 **Live:** https://notso.awasmaan.workers.dev
 
+<p align="center"><img src="screenshots/split-light.png" alt="Split layout in the light theme: the notes list beside an open checklist note" width="900"></p>
+
+<table>
+  <tr>
+    <td><img src="screenshots/split-dark.png" alt="Split layout in the dark theme" width="440"></td>
+    <td><img src="screenshots/bento.png" alt="Bento layout with colour-coded notes" width="440"></td>
+  </tr>
+</table>
+
+<p align="center"><img src="screenshots/mobile.png" alt="Phone layout" width="260"></p>
+
+A one-minute walkthrough is in [demo/notso-demo.mp4](demo/notso-demo.mp4).
+
 ## Features
 
 - **Six layouts, one switch.** Split (list left, writing right), Cards, Bento, Board, Table and List. Notes morph from one layout into the next.
@@ -51,6 +64,8 @@ A calm, private notes app. Write in a real rich-text editor, label notes with ic
 ├── drizzle/migrations/       SQL migrations
 ├── public/                   static assets, security headers
 ├── tests/                    api/, unit/, e2e/
+├── demo/                     walkthrough video and the scripts that record it
+├── screenshots/              images used in this README
 ├── .github/workflows/        CI and deploy
 └── wrangler.jsonc            Worker and D1 configuration
 ```

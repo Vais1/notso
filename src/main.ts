@@ -2,7 +2,7 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/geist'
 import './styles/main.css'
 import { createApp } from 'vue'
-import { toast } from 'vue-sonner'
+import { toast } from './composables/useToast'
 import App from './app/App.vue'
 import { router } from './app/router'
 
@@ -15,7 +15,7 @@ function report(error: unknown) {
   const now = Date.now()
   if (now - lastReport < 5000) return
   lastReport = now
-  toast.error('Something went wrong. Your notes are safe, so please try again.')
+  toast.error('Your notes are safe. Please try again.')
 }
 app.config.errorHandler = report
 window.addEventListener('unhandledrejection', (event) => report(event.reason))

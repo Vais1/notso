@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Toaster } from '@/components/ui/sonner'
+import { SileoToaster } from 'sileo-vue'
 import { TooltipProvider } from '@/components/ui/tooltip'
 </script>
 
 <template>
   <TooltipProvider :delay-duration="500" :skip-delay-duration="200">
     <RouterView />
-    <Toaster position="bottom-center" />
+    <SileoToaster position="bottom-center" />
   </TooltipProvider>
 </template>

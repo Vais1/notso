@@ -116,7 +116,10 @@ function toggleExpand() {
               </template>
             </TransitionGroup>
           </section>
-          <p v-if="!pinned.length && !others.length" class="py-10 text-center text-muted-foreground">No notes here yet.</p>
+          <div v-if="!pinned.length && !others.length" class="flex flex-col items-center gap-3 py-10 text-center text-muted-foreground">
+            <p>No notes here yet.</p>
+            <slot name="empty" />
+          </div>
         </div>
       </div>
     </aside>

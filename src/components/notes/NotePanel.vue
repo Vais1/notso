@@ -90,7 +90,7 @@ async function confirmDelete() {
   session.value?.dispose()
   confirmOpen.value = false
   deleting.value = false
-  toast.info('Note deleted')
+  toast.success('Note deleted')
   emit('removed', id)
   emit('close')
 }

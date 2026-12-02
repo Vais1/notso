@@ -51,7 +51,7 @@ async function done() {
 }
 
 onClickOutside(root, () => void done(), {
-  ignore: ['[data-slot=popover-content]', '[data-slot=dropdown-menu-content]', '[data-slot=tooltip-content]', '[role=alertdialog]', '[data-sonner-toaster]', '[aria-label="Format selection"]'],
+  ignore: ['[data-slot=popover-content]', '[data-slot=dropdown-menu-content]', '[data-slot=tooltip-content]', '[role=alertdialog]', '[data-sileo-viewport]', '[aria-label="Format selection"]'],
 })
 onBeforeUnmount(() => session.value?.dispose())
 

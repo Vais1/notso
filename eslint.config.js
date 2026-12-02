@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint'
 import vue from 'eslint-plugin-vue'
 
 export default tseslint.config(
-  { ignores: ['dist', 'public', '.wrangler', 'node_modules', 'drizzle', 'worker-configuration.d.ts', 'playwright-report', 'test-results', 'coverage'] },
+  { ignores: ['dist', 'public', 'demo', '.wrangler', 'node_modules', 'drizzle', 'worker-configuration.d.ts', 'playwright-report', 'test-results', 'coverage'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...vue.configs['flat/recommended'],

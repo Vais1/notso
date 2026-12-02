@@ -112,3 +112,14 @@ describe('editor schema and server allowlist agree', () => {
     editor.destroy()
   })
 })
+
+describe('sample notes', () => {
+  it('are all valid documents the server will accept', async () => {
+    const { SAMPLE_NOTES } = await import('@/lib/sample-notes')
+    expect(SAMPLE_NOTES.length).toBeGreaterThan(5)
+    for (const note of SAMPLE_NOTES) {
+      expect(validateDoc(note.content), note.title).toBeNull()
+      expect(note.title!.length).toBeLessThanOrEqual(120)
+    }
+  })
+})
